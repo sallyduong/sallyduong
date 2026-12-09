@@ -15,18 +15,34 @@ const { Content } = await render(project);
 const { title, oneLiner, tags, year, links } = project.data;
 ---
 
-<Layout title={`${title} · Sally Duong`} description={oneLiner}>
+<Layout title={`${title} · Sally Duong`} description={oneLiner} showFooter={false}>
 	<article class="project">
 		<header class="project__head">
-			<a class="project__back eyebrow" href="/#work">← All work</a>
+			<a class="project__back" href="/#work">← all work</a>
 			<h1 class="project__title">{title}</h1>
 			<p class="project__one-liner">{oneLiner}</p>
 		</header>
 
 		<dl class="project__facts">
-			<div>
-				<dt class="eyebrow">Focus</dt>
-				<dd>{tags.join(', ')}</dd>
+			<div class="project__fact-stack">
+				<div>
+					<dt class="eyebrow">Focus</dt>
+					<dd>{tags.join(', ')}</dd>
+				</div>
+				{
+					links.length > 0 && (
+						<div>
+							<dt class="eyebrow">Links</dt>
+							<dd>
+								{links.map((l) => (
+									<a class="underline project__link" href={l.href} target="_blank" rel="noreferrer">
+										{l.label} ↗
+									</a>
+								))}
+							</dd>
+						</div>
+					)
+				}
 			</div>
 			{
 				year && (
@@ -36,30 +52,12 @@ const { title, oneLiner, tags, year, links } = project.data;
 					</div>
 				)
 			}
-			{
-				links.length > 0 && (
-					<div>
-						<dt class="eyebrow">Links</dt>
-						<dd>
-							{links.map((l) => (
-								<a class="underline project__link" href={l.href} target="_blank" rel="noreferrer">
-									{l.label} ↗
-								</a>
-							))}
-						</dd>
-					</div>
-				)
-			}
 		</dl>
 
 		<div class="project__body">
 			<Content />
 		</div>
 
-		<nav class="project__next" aria-label="Next project">
-			<span class="eyebrow">Next</span>
-			<a href={`/work/${next.id}/`}>{next.data.title} →</a>
-		</nav>
 	</article>
 </Layout>
 
@@ -76,7 +74,22 @@ const { title, oneLiner, tags, year, links } = project.data;
 	}
 
 	.project__back {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4em;
+		padding: 0.55em 1.1em;
+		border: 1.5px solid var(--ink);
+		border-radius: 999px;
+		color: var(--ink);
+		font-size: 1rem;
+		font-weight: 700;
 		text-decoration: none;
+		transition: background 0.2s var(--ease), color 0.2s var(--ease);
+	}
+
+	.project__back:hover {
+		background: var(--ink);
+		color: var(--bg);
 	}
 
 	.project__title {
@@ -88,7 +101,7 @@ const { title, oneLiner, tags, year, links } = project.data;
 	}
 
 	.project__one-liner {
-		max-width: 36ch;
+		max-width: 62ch;
 		margin: 0;
 		font-weight: 500;
 		font-size: clamp(1.15rem, 1.8vw, 1.5rem);
@@ -111,6 +124,12 @@ const { title, oneLiner, tags, year, links } = project.data;
 		padding-right: 1rem;
 	}
 
+	.project__fact-stack {
+		display: grid;
+		gap: 1.25rem;
+		align-content: start;
+	}
+
 	.project__link {
 		display: block;
 	}
@@ -128,6 +147,18 @@ const { title, oneLiner, tags, year, links } = project.data;
 		height: 75vh;
 		border: 0;
 		background: #0b2340;
+	}
+
+	.project__body :global(.embed--light) {
+		margin-top: 1.5rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.project__body :global(.embed--light iframe) {
+		height: min(100vh, 924px);
+		background: #f4efe6;
+		border-top: 1px solid var(--line, #e5e5e5);
+		border-bottom: 1px solid var(--line, #e5e5e5);
 	}
 
 	.project__body {

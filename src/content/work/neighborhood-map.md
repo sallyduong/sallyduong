@@ -36,5 +36,3 @@ I built this with Claude Code over two days and several rounds of feedback. I se
 - 297 pins linked to a dataset homepage instead of a source; 317 links were rebuilt to point at real store pages.
 
 A spot check of 50 random pins found all 50 within 0.15 miles of their street address.
-
-![Summary stats, the top 15 investors by number of locations, and how the map was built and checked](../../assets/projects/neighborhood/charts.jpg)

@@ -11,12 +11,18 @@ links:
     href: https://github.com/sallyduong/eReader
 ---
 
-**Revive** is a React prototype that redesigns two core e-reader screens: the **Library** (multi-book "currently reading," a ranked want-to-read list, series grouping, richer filtering) and the **Reading Screen** (deadline- and peer-based pacing as the headline feature, in-book navigation, warm-toned customization, and annotations).
+E-readers can be frustrating enough to pull you out of the book. My least favorite moment: tapping back a page at 11pm and accidentally jumping the brightness from 1% to 100%.
 
-![Revive's library: currently reading shelf with progress, and a ranked want-to-read list](../../assets/projects/ereader/library.jpg)
+I set out to redesign two core e-reader screens: the **Library** (multi-book "currently reading," a ranked want-to-read list, series grouping, richer filtering) and the **Reading Screen** (deadline- and peer-based pacing as the headline feature, in-book navigation, warm-toned customization, and annotations).
 
-The design direction leans "warm & literary" — serif type for reading content, a sans-serif UI chrome, paper-and-ink tones, and unhurried motion — a deliberate departure from the utilitarian, hardware-first feel of most e-reader software today.
+My goals were to make it feel warm and literary, reduce the decision fatigue of choosing what to read next, make reading social for book clubs with a "competitive mode," and make the UI genuinely easy to use.
 
-This is a prototype: seeded data, no backend, accounts, or real file parsing — built to test the interaction and pacing ideas, not to ship.
+This is a prototype: seeded data, no backend, accounts, or real file parsing. It was built to test the interaction and pacing ideas, not to ship.
 
-![Revive's reading screen with time left in the chapter and progress](../../assets/projects/ereader/reader.jpg)
+## Try it
+
+Open a book from the library, then try the pacing, navigation, and reading settings.
+
+<figure class="embed embed--light">
+  <iframe src="/apps/ereader/index.html?v=3" title="Revive e-reader prototype, interactive" loading="lazy"></iframe>
+</figure>

@@ -6,10 +6,12 @@ import '../styles/global.css';
 interface Props {
 	title: string;
 	description?: string;
+	showFooter?: boolean;
 }
 
 const {
 	title,
+	showFooter = true,
 	description = 'Sally Duong is a NYC-based product manager who builds with data and ships with AI.',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://www.sallyduong.com');
@@ -34,7 +36,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://www.sallydu
 		<main>
 			<slot />
 		</main>
-		<Footer />
+		{showFooter && <Footer />}
 
 		<script>
 			// Fade sections up as they scroll into view.
