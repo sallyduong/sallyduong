@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('work', (p) => !p.data.draft && p.data.featured)).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="intro" class="intro" data-reveal>
+	<p>
+		i'm a nyc-based product manager who loves to solve problems with data, design, and ai. recently, i've been
+		working on{' '}
+		{
+			projects.map((p, i) => (
+				<>
+					<a class="underline" href={`/work/${p.id}/`}>
+						{p.data.title}
+					</a>
+					{i < projects.length - 2 ? ', ' : i === projects.length - 2 ? ', and ' : '.'}
+				</>
+			))
+		}
+	</p>
+</section>
+
+<style>
+	.intro {
+		padding: 6rem var(--gutter) 10rem;
+	}
+
+	.intro p {
+		max-width: 26ch;
+		margin: 0;
+		font-size: clamp(1.75rem, 3.4vw, 3.1rem);
+		font-weight: 500;
+		letter-spacing: -0.03em;
+		line-height: 1.15;
+	}
+
+	@media (min-width: 64rem) {
+		.intro p {
+			max-width: 50%;
+		}
+	}
+</style>

@@ -1,0 +1,282 @@
+---
+// Draft copy: Sally to review and edit.
+const items = [
+	{
+		title: 'Product management',
+		body: 'Taking ideas from 0 to 1: framing the problem, talking to users, writing the spec, and getting a team to ship something people actually use.',
+	},
+	{
+		title: 'AI & prototyping',
+		body: 'Using AI as part of how the work gets done: high-fidelity prototypes, LLM-powered workflows, and quick experiments to test an idea before it gets expensive.',
+	},
+	{
+		title: 'Data engineering & BI',
+		body: 'The technical foundation: Python and SQL pipelines, and dashboards in Tableau and Looker that help sales and business teams make decisions.',
+	},
+	{
+		title: 'Design',
+		body: 'UX research, interaction design, and Figma prototypes, with an eye for the small details that make a product feel considered.',
+	},
+];
+---
+
+<!--
+	Animation:
+	1. Scroll: each title slides up out of a mask, row by row.
+	2. Hover (mouse) or tap (touch): an ink fill sweeps across the row, text flips to white,
+	   and the description slides open.
+-->
+<section id="what-i-do" class="what" aria-labelledby="what-title" data-what>
+	<h2 id="what-title" class="visually-hidden">What I do</h2>
+	{
+		items.map((item, i) => (
+			<div class="what__row" style={`--i:${i}`} data-what-row>
+				<button class="what__head" type="button" aria-expanded="false" aria-controls={`what-body-${i}`}>
+					<span class="what__num">{String(i + 1).padStart(2, '0')}</span>
+					<span class="what__mask">
+						<span class="what__title">{item.title}</span>
+					</span>
+					<span class="what__toggle" aria-hidden="true">
+						<span class="what__plus" />
+					</span>
+				</button>
+				<div class="what__body" id={`what-body-${i}`}>
+					<div class="what__body-inner">
+						<p>{item.body}</p>
+					</div>
+				</div>
+			</div>
+		))
+	}
+</section>
+
+<script>
+	const section = document.querySelector<HTMLElement>('[data-what]');
+	if (section) {
+		// Reveal titles when the section scrolls into view.
+		if ('IntersectionObserver' in window) {
+			const io = new IntersectionObserver(
+				(entries) => {
+					for (const e of entries) {
+						if (e.isIntersecting) {
+							section.classList.add('is-in');
+							io.disconnect();
+						}
+					}
+				},
+				{ rootMargin: '0px 0px -15% 0px' },
+			);
+			io.observe(section);
+		} else {
+			section.classList.add('is-in');
+		}
+
+		// Tap / click / keyboard toggles a row (hover handles mouse users in CSS).
+		section.querySelectorAll<HTMLElement>('[data-what-row]').forEach((row) => {
+			const btn = row.querySelector('button')!;
+			btn.addEventListener('click', () => {
+				const open = row.classList.toggle('is-open');
+				btn.setAttribute('aria-expanded', String(open));
+			});
+		});
+	}
+</script>
+
+<style>
+	.what {
+		border-bottom: 1px solid rgba(13, 13, 13, 0.14);
+	}
+
+	.what__row {
+		position: relative;
+		border-top: 1px solid rgba(13, 13, 13, 0.14);
+		background: var(--bg);
+		overflow: hidden;
+		isolation: isolate;
+	}
+
+	/* Ink fill that sweeps in from the left */
+	.what__row::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--ink);
+		transform: scaleX(0);
+		transform-origin: left center;
+		transition: transform 700ms var(--ease);
+	}
+
+	.what__head {
+		all: unset;
+		box-sizing: border-box;
+		display: grid;
+		grid-template-columns: 1fr 2fr 1fr;
+		align-items: end;
+		width: 100%;
+		min-height: 9rem;
+		padding: 1.25rem var(--gutter) 1.75rem;
+		cursor: pointer;
+		color: var(--ink);
+		transition: color 400ms ease;
+	}
+
+	.what__head:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: -4px;
+	}
+
+	.what__num {
+		align-self: start;
+		font-size: 0.8rem;
+		font-weight: 500;
+		opacity: 0.6;
+	}
+
+	/* Title slides up out of this mask on scroll */
+	.what__mask {
+		display: block;
+		overflow: hidden;
+		padding-bottom: 0.1em;
+	}
+
+	.what__title {
+		display: inline-block;
+		font-size: clamp(1.6rem, 3.6vw, 3.25rem);
+		font-weight: 500;
+		letter-spacing: -0.03em;
+		line-height: 1;
+		text-transform: uppercase;
+		transform: translateY(110%);
+		transition:
+			transform 1000ms var(--ease) calc(var(--i) * 110ms),
+			letter-spacing 600ms var(--ease);
+	}
+
+	.what.is-in .what__title {
+		transform: translateY(0);
+	}
+
+	/* + that turns into × */
+	.what__toggle {
+		justify-self: end;
+		align-self: start;
+		position: relative;
+		width: 1.25rem;
+		height: 1.25rem;
+	}
+
+	.what__plus::before,
+	.what__plus::after {
+		content: '';
+		position: absolute;
+		top: 50%;
+		left: 0;
+		width: 100%;
+		height: 1.5px;
+		background: currentColor;
+		transition: transform 500ms var(--ease);
+	}
+
+	.what__plus::after {
+		transform: rotate(90deg);
+	}
+
+	/* Description opens smoothly (0fr -> 1fr) */
+	.what__body {
+		display: grid;
+		grid-template-rows: 0fr;
+		color: #fff;
+		transition: grid-template-rows 600ms var(--ease);
+	}
+
+	.what__body-inner {
+		overflow: hidden;
+	}
+
+	.what__body p {
+		max-width: 38rem;
+		margin: 0 0 0 calc(25% - var(--gutter) / 2);
+		padding: 0 var(--gutter) 2.25rem;
+		font-size: clamp(1rem, 1.4vw, 1.25rem);
+		line-height: 1.5;
+		opacity: 0;
+		transform: translateY(12px);
+		transition:
+			opacity 500ms ease,
+			transform 600ms var(--ease);
+	}
+
+	/* Open state: hover on mouse devices, or tapped/clicked */
+	.what__row.is-open::before {
+		transform: scaleX(1);
+	}
+	.what__row.is-open .what__head {
+		color: #fff;
+	}
+	.what__row.is-open .what__title {
+		letter-spacing: -0.01em;
+	}
+	.what__row.is-open .what__plus::before {
+		transform: rotate(45deg);
+	}
+	.what__row.is-open .what__plus::after {
+		transform: rotate(135deg);
+	}
+	.what__row.is-open .what__body {
+		grid-template-rows: 1fr;
+	}
+	.what__row.is-open .what__body p {
+		opacity: 1;
+		transform: none;
+		transition-delay: 150ms;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.what__row:hover::before {
+			transform: scaleX(1);
+		}
+		.what__row:hover .what__head {
+			color: #fff;
+		}
+		.what__row:hover .what__title {
+			letter-spacing: -0.01em;
+		}
+		.what__row:hover .what__plus::before {
+			transform: rotate(45deg);
+		}
+		.what__row:hover .what__plus::after {
+			transform: rotate(135deg);
+		}
+		.what__row:hover .what__body {
+			grid-template-rows: 1fr;
+		}
+		.what__row:hover .what__body p {
+			opacity: 1;
+			transform: none;
+			transition-delay: 150ms;
+		}
+	}
+
+	@media (max-width: 48rem) {
+		.what__head {
+			grid-template-columns: 2.5rem 1fr auto;
+			min-height: 7rem;
+		}
+		.what__body p {
+			margin-left: 2.5rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.what__title {
+			transform: none;
+			transition: none;
+		}
+		.what__row::before,
+		.what__body,
+		.what__body p {
+			transition: none;
+		}
+	}
+</style>

@@ -1,0 +1,63 @@
+---
+const nav = [
+	{ label: 'Work', href: '/#work' },
+	{ label: 'Archive', href: '/archive/' },
+	{ label: 'Get in touch', href: '/#contact' },
+];
+---
+
+<header class="header">
+	<a class="header__mark" href="/" aria-label="Sally Duong, home">sally duong</a>
+	<nav aria-label="Main">
+		<ul class="header__nav">
+			{nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+		</ul>
+	</nav>
+</header>
+
+<style>
+	/* Fixed header that inverts over whatever is behind it */
+	.header {
+		position: fixed;
+		inset: 0 0 auto 0;
+		z-index: 50;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 1.25rem var(--gutter);
+		color: #fff;
+		mix-blend-mode: difference;
+		pointer-events: none;
+	}
+
+	.header a {
+		pointer-events: auto;
+		text-decoration: none;
+	}
+
+	.header__mark {
+		font-weight: 700;
+		font-size: 1.05rem;
+		letter-spacing: -0.02em;
+	}
+
+	.header__nav {
+		display: flex;
+		gap: clamp(1rem, 2.5vw, 2.25rem);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: 0.95rem;
+		font-weight: 500;
+	}
+
+	.header__nav a {
+		background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+		transition: background-size 300ms var(--ease);
+	}
+
+	.header__nav a:hover {
+		background-size: 100% 1px;
+	}
+
+</style>

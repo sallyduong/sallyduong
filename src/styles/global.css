@@ -1,0 +1,126 @@
+/* Satoshi from Fontshare (free for personal and commercial use) is loaded in Layout.astro */
+:root {
+	--bg: #ffffff;
+	--ink: #0d0d0d;
+	--ink-muted: #6e6e6e;
+	--line: rgba(13, 13, 13, 0.07);
+	--accent: #c25e3c; /* warm terracotta, used sparingly */
+	--radius: 0.75rem;
+	--gutter: clamp(1rem, 2.2vw, 2rem);
+	--row: 18rem; /* height of the background grid rows */
+	--font: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+	--ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@view-transition {
+	navigation: auto;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--bg);
+	color: var(--ink);
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	overflow-x: clip; /* lets full-width blocks use 100vw without a sideways scrollbar */
+	font-family: var(--font);
+	font-size: 16px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+	/* Blueprint grid: 4 columns, faint rows, small + marks where lines cross */
+	background-color: var(--bg);
+	background-image:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Csvg x='25%25' y='0' overflow='visible'%3E%3Cpath d='M0 0v12M-6 6h12' stroke='%23bdbdbd' stroke-width='1'/%3E%3C/svg%3E%3Csvg x='50%25' y='0' overflow='visible'%3E%3Cpath d='M0 0v12M-6 6h12' stroke='%23bdbdbd' stroke-width='1'/%3E%3C/svg%3E%3Csvg x='75%25' y='0' overflow='visible'%3E%3Cpath d='M0 0v12M-6 6h12' stroke='%23bdbdbd' stroke-width='1'/%3E%3C/svg%3E%3C/svg%3E"),
+		linear-gradient(to right, var(--line) 1px, transparent 1px),
+		linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+	background-size:
+		100% var(--row),
+		25% 100%,
+		100% var(--row);
+	background-position:
+		0 -6px,
+		0 0,
+		0 0;
+}
+
+a {
+	color: inherit;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+::selection {
+	background: var(--ink);
+	color: var(--bg);
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+.underline {
+	text-decoration: underline;
+	text-decoration-thickness: 1.5px;
+	text-underline-offset: 0.18em;
+	transition: color 200ms ease;
+}
+
+.underline:hover {
+	color: var(--accent);
+}
+
+.eyebrow {
+	font-size: 0.9rem;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	color: var(--ink-muted);
+}
+
+/* Fade-up on scroll (see Reveal script in Layout) */
+[data-reveal] {
+	opacity: 0;
+	transform: translateY(24px);
+	transition:
+		opacity 800ms var(--ease),
+		transform 800ms var(--ease);
+}
+
+[data-reveal].is-visible {
+	opacity: 1;
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	[data-reveal] {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}
+
+@media (max-width: 48rem) {
+	body {
+		background-size:
+			100% var(--row),
+			50% 100%,
+			100% var(--row);
+	}
+}

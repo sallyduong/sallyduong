@@ -1,0 +1,23 @@
+---
+// Old URLs (/projects/<slug>/) now live at /work/<slug>/. This page just forwards visitors.
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+	const projects = await getCollection('work');
+	return projects.map((p) => ({ params: { slug: p.id } }));
+}
+
+const target = `/work/${Astro.params.slug}/`;
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta http-equiv="refresh" content={`0; url=${target}`} />
+		<link rel="canonical" href={target} />
+		<title>Moved</title>
+	</head>
+	<body>
+		<a href={target}>This page has moved.</a>
+	</body>
+</html>

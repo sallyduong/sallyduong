@@ -1,0 +1,161 @@
+---
+import { getCollection } from 'astro:content';
+import Cover from './Cover.astro';
+
+const projects = (await getCollection('work', (p) => !p.data.draft && p.data.featured)).sort((a, b) => a.data.order - b.data.order);
+---
+
+<section id="work" class="work" aria-labelledby="work-title">
+	<h2 id="work-title" class="work__heading eyebrow">Selected work</h2>
+	<ol class="work__list">
+		{
+			projects.map((p, i) => (
+				<li class="work__item" data-reveal>
+					<a class="work__card" href={`/work/${p.id}/`}>
+						<Cover title={p.data.title} cover={p.data.cover} alt={p.data.coverAlt} />
+						<span class="work__title">{p.data.title}</span>
+					</a>
+					<div class="work__meta">
+						<p class="work__num">{String(i + 1).padStart(2, '0')}</p>
+						<p class="work__one-liner">{p.data.oneLiner}</p>
+						<p class="work__tags">{p.data.tags.join(' · ')}</p>
+					</div>
+				</li>
+			))
+		}
+	</ol>
+
+	<a class="work__archive" href="/archive/" data-reveal>
+		<span class="eyebrow">More projects</span>
+		<span class="work__archive-link">See the archive →</span>
+	</a>
+</section>
+
+<style>
+	.work {
+		padding: 8rem var(--gutter) 4rem;
+	}
+
+	.work__heading {
+		margin: 0 0 3rem;
+		font-size: 1rem;
+	}
+
+	.work__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		display: grid;
+		gap: clamp(5rem, 10vw, 9rem);
+	}
+
+	.work__item {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		align-items: end;
+	}
+
+	.work__card {
+		grid-column: 2 / 4;
+		position: relative;
+		display: block;
+		aspect-ratio: 5 / 4;
+		border-radius: var(--radius);
+		overflow: hidden;
+		text-decoration: none;
+		background: #eee;
+	}
+
+	.work__card :global(.cover) {
+		transition: transform 900ms var(--ease);
+	}
+
+	.work__card:hover :global(.cover),
+	.work__card:focus-visible :global(.cover) {
+		transform: scale(1.05);
+	}
+
+	.work__card::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 45%);
+		pointer-events: none;
+	}
+
+	.work__title {
+		position: absolute;
+		left: 1.5rem;
+		bottom: 1.25rem;
+		z-index: 1;
+		color: #fff;
+		font-size: clamp(1.75rem, 3.4vw, 3rem);
+		font-weight: 700;
+		letter-spacing: -0.03em;
+	}
+
+	.work__meta {
+		grid-column: 4;
+		padding-left: 1.5rem;
+	}
+
+	.work__meta p {
+		margin: 0 0 1rem;
+	}
+
+	.work__num {
+		font-size: clamp(4.5rem, 9vw, 8.25rem);
+		font-weight: 900;
+		letter-spacing: -0.05em;
+		line-height: 0.9;
+		color: var(--ink);
+	}
+
+	.work__meta .work__num {
+		margin-bottom: 1.25rem;
+	}
+
+	.work__one-liner {
+		font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+		font-weight: 500;
+		line-height: 1.4;
+		letter-spacing: -0.01em;
+	}
+
+	.work__tags {
+		font-size: 0.95rem;
+		font-weight: 500;
+		color: var(--ink-muted);
+	}
+
+	.work__archive {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		margin: clamp(6rem, 10vw, 9rem) 0 0;
+		padding-top: 1.25rem;
+		border-top: 1px solid rgba(13, 13, 13, 0.14);
+		text-decoration: none;
+	}
+
+	.work__archive-link {
+		font-size: clamp(2rem, 5vw, 4rem);
+		font-weight: 500;
+		letter-spacing: -0.04em;
+		transition: color 250ms ease;
+	}
+
+	.work__archive:hover .work__archive-link {
+		color: var(--accent);
+	}
+
+	@media (max-width: 56rem) {
+		.work__card {
+			grid-column: 1 / -1;
+		}
+		.work__meta {
+			grid-column: 1 / -1;
+			padding: 1.25rem 0 0;
+		}
+	}
+</style>
