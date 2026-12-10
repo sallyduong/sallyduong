@@ -4,26 +4,95 @@ import { getCollection } from 'astro:content';
 const projects = (await getCollection('work', (p) => !p.data.draft && p.data.featured)).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<section id="intro" class="intro" data-reveal>
-	<p>
-		i'm a nyc-based product manager who loves to solve problems with data, design, and ai. recently, i've been
-		working on{' '}
-		{
-			projects.map((p, i) => (
-				<>
-					<a class="underline" href={`/work/${p.id}/`}>
-						{p.data.title}
-					</a>
-					{i < projects.length - 2 ? ', ' : i === projects.length - 2 ? ', and ' : '.'}
-				</>
-			))
-		}
+<section id="intro" class="intro">
+	<p data-reveal>
+		intellectually curious, data-driven, and always learning. based in <strong>new york city</strong>. interested in product
+		management, forward deployment, and applied ai.
 	</p>
+	<svg class="intro__skyline" viewBox="0 0 980 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+		<path d="M0.0 292L0.0 292L23.4 292L23.4 276L44.2 276L44.2 286L62.4 286L62.4 286L64.5 260L74.9 260L74.9 238L83.2 238L83.2 208L93.6 200L95.7 180L93.6 172L97.8 166L99.8 154L104.0 150L106.1 140L108.2 150L112.3 142L114.4 130L116.5 110L120.6 95L118.6 88L124.8 86L126.9 94L122.7 100L120.6 120L122.7 142L124.8 150L126.9 160L124.8 172L131.0 182L135.2 200L145.6 208L145.6 238L153.9 238L153.9 260L164.3 260L166.4 286L166.4 286L182.0 286L182.0 270L208.0 270L208.0 278L234.0 278L234.0 254L252.2 254L252.2 266L275.6 266L275.6 248L299.0 248L299.0 270L325.0 270L325.0 260L332.3 260L332.3 130L341.0 124L341.0 112L357.0 112L358.5 110L360.0 50L361.4 10L362.8 50L364.3 110L365.8 112L381.8 112L381.8 124L390.5 130L390.5 260L397.8 260L397.8 210L417.3 210L417.3 236L436.8 236L436.8 260L457.6 260L457.6 234L473.2 234L473.2 248L488.8 248L488.8 216L504.4 216L504.4 260L530.4 260L530.4 192L569.4 192L569.4 224L587.6 224L587.6 206L613.6 206L613.6 240L634.4 240L634.4 160L670.8 160L670.8 152L686.4 152L686.4 230L704.6 230L704.6 150L710.3 150L711.5 140L716.0 132L720.6 118L725.1 104L729.8 94L732.0 72L733.2 38L734.4 72L736.6 94L741.3 104L745.8 118L750.4 132L754.9 140L756.1 150L761.8 150L761.8 260L777.4 260L777.4 200L799.5 200L799.5 218L821.6 218L821.6 242L839.8 242L839.8 190L844.7 190L844.7 174L849.8 174L849.8 158L854.8 152L858.9 142L860.6 114L862.3 142L866.5 152L871.4 158L871.4 174L876.5 174L876.5 190L881.4 190L881.4 234L901.3 234L901.3 256L921.3 256L921.3 266L941.2 266L941.2 278L980.2 278L980 292" pathLength="1" />
+	</svg>
 </section>
+
+<script>
+	// Start drawing the skyline when the intro scrolls into view.
+	const skyline = document.querySelector<SVGElement>('.intro__skyline');
+	if (skyline) {
+		const io = new IntersectionObserver(
+			(entries) => {
+				if (entries.some((e) => e.isIntersecting)) {
+					skyline.classList.add('is-drawing');
+					io.disconnect();
+				}
+			},
+			{ threshold: 0.25 },
+		);
+		io.observe(skyline);
+	}
+</script>
 
 <style>
 	.intro {
-		padding: 6rem var(--gutter) 10rem;
+		position: relative;
+		padding: 6rem var(--gutter) 4rem;
+	}
+
+	.intro p {
+		position: relative;
+		z-index: 1;
+	}
+
+	.intro strong {
+		font-weight: 700;
+	}
+
+	/* NYC skyline drawn left to right behind the intro text */
+	.intro__skyline {
+		position: relative;
+		display: block;
+		width: calc(100% + 2 * var(--gutter));
+		height: auto;
+		/* tuck the tallest spires up behind the last lines of text */
+		margin: -16rem calc(-1 * var(--gutter)) 0;
+		z-index: 0;
+		pointer-events: none;
+	}
+
+	.intro__skyline path {
+		fill: none;
+		stroke: var(--ink);
+		/* same look as the hero doodles: ~2px, 45% ink, rounded ends */
+		stroke-opacity: 0.45;
+		stroke-width: 1.4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-dasharray: 1 1;
+		stroke-dashoffset: 1;
+	}
+
+	@media (max-width: 48rem) {
+		.intro__skyline {
+			margin-top: 1.5rem;
+		}
+	}
+
+	.intro__skyline.is-drawing path {
+		animation: intro-skyline 10s linear forwards;
+	}
+
+	@keyframes intro-skyline {
+		to {
+			stroke-dashoffset: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.intro__skyline path {
+			stroke-dashoffset: 0;
+		}
+		.intro__skyline.is-drawing path {
+			animation: none;
+		}
 	}
 
 	.intro p {

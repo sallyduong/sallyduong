@@ -6,7 +6,7 @@ const projects = (await getCollection('work', (p) => !p.data.draft && p.data.fea
 ---
 
 <section id="work" class="work" aria-labelledby="work-title">
-	<h2 id="work-title" class="work__heading eyebrow">Selected work</h2>
+	<h2 id="work-title" class="work__heading eyebrow">recent work</h2>
 	<ol class="work__list">
 		{
 			projects.map((p, i) => (
@@ -27,13 +27,13 @@ const projects = (await getCollection('work', (p) => !p.data.draft && p.data.fea
 
 	<a class="work__archive" href="/archive/" data-reveal>
 		<span class="eyebrow">More projects</span>
-		<span class="work__archive-link">See the archive →</span>
+		<span class="work__archive-link">see the archive →</span>
 	</a>
 </section>
 
 <style>
 	.work {
-		padding: 8rem var(--gutter) 4rem;
+		padding: 8rem var(--gutter) 1rem;
 	}
 
 	.work__heading {
@@ -138,10 +138,12 @@ const projects = (await getCollection('work', (p) => !p.data.draft && p.data.fea
 		text-decoration: none;
 	}
 
+	/* same type as the footer email so the two big lines match */
 	.work__archive-link {
 		font-size: clamp(2rem, 5vw, 4rem);
 		font-weight: 500;
 		letter-spacing: -0.04em;
+		line-height: 1.05;
 		transition: color 250ms ease;
 	}
 

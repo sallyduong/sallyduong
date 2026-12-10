@@ -86,6 +86,7 @@ img {
 
 .eyebrow {
 	font-size: 0.9rem;
+	text-transform: lowercase;
 	font-weight: 500;
 	letter-spacing: 0.02em;
 	color: var(--ink-muted);
@@ -123,4 +124,19 @@ img {
 			50% 100%,
 			100% var(--row);
 	}
+}
+
+/* Lowercase voice for all display text: titles, one-liners, labels, and links.
+   Long-form write-ups on project pages keep normal sentence case. */
+.work__title,
+.work__one-liner,
+.archive__title,
+.archive__name,
+.archive__one-liner,
+.project__title,
+.project__one-liner,
+.project__link,
+.footer__socials a,
+.header {
+	text-transform: lowercase;
 }
