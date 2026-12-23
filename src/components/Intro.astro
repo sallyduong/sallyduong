@@ -46,14 +46,14 @@ const projects = (await getCollection('work', (p) => !p.data.draft && p.data.fea
 		font-weight: 700;
 	}
 
-	/* NYC skyline drawn left to right behind the intro text */
+	/* NYC skyline drawn left to right below the intro text */
 	.intro__skyline {
 		position: relative;
 		display: block;
 		width: calc(100% + 2 * var(--gutter));
 		height: auto;
-		/* tuck the tallest spires up behind the last lines of text */
-		margin: -16rem calc(-1 * var(--gutter)) 0;
+		/* sits below the text so the spires never cross it */
+		margin: 1.5rem calc(-1 * var(--gutter)) 0;
 		z-index: 0;
 		pointer-events: none;
 	}
@@ -68,12 +68,6 @@ const projects = (await getCollection('work', (p) => !p.data.draft && p.data.fea
 		stroke-linejoin: round;
 		stroke-dasharray: 1 1;
 		stroke-dashoffset: 1;
-	}
-
-	@media (max-width: 48rem) {
-		.intro__skyline {
-			margin-top: 1.5rem;
-		}
 	}
 
 	.intro__skyline.is-drawing path {
