@@ -2,7 +2,7 @@
 title: Direct Deposit Express
 oneLiner: Go-to-market for a new banking feature that gets customers paid up to two days early.
 tags: [product marketing, market research, competitive analysis]
-order: 7
+order: 8
 cover: ../../assets/projects/ddx/cover.jpg
 coverAlt: Ad reading "Payday just came early" for the early direct deposit feature
 ---

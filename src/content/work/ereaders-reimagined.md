@@ -2,7 +2,7 @@
 title: E-Readers Reimagined
 oneLiner: A high-fidelity prototype rethinking the Kindle/Kobo reading experience — the argument that UI friction, not hardware, is why people don't finish books.
 tags: [product design, 0-to-1 prototype, react, ux research]
-order: 2
+order: 3
 featured: true
 cover: ../../assets/projects/ereader/cover.jpg
 coverAlt: Two e-reader screens from the Revive prototype, the library and the reading view, in warm paper tones

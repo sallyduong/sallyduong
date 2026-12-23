@@ -2,7 +2,7 @@
 title: Sales Strategy
 oneLiner: A Tableau dashboard that helps ad sales reps track advertiser activity and decide where to focus.
 tags: [tableau, sales analytics, dashboard design, stakeholder tooling]
-order: 3
+order: 4
 featured: true
 cover: ../../assets/projects/sales/cover.jpg
 coverAlt: Advertisement Strategy dashboard showing year-to-date revenue, clicks, and impressions

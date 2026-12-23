@@ -2,7 +2,7 @@
 title: People/HR Analytics
 oneLiner: Where do the best hires come from? A Python analysis of a firm's recruiting funnel across departments and years.
 tags: [python, tableau, statistics, recruiting analytics]
-order: 5
+order: 6
 cover: ../../assets/projects/people/cover.jpg
 coverAlt: Illustration of a team over Python code for the people analytics project
 links:

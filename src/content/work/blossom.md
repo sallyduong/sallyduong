@@ -2,7 +2,7 @@
 title: "Blossom: Food App"
 oneLiner: A food app that makes healthy eating easier, from finding recipes to a grocery list sorted by aisle.
 tags: [product management, ux/ui design, figma]
-order: 6
+order: 7
 cover: ../../assets/projects/blossom/cover.jpg
 coverAlt: Blossom app screens showing nearby grocery stores and shared recipes
 ---

@@ -2,7 +2,7 @@
 title: Spotify Music
 oneLiner: What made the top songs of 2023? A Python analysis and Looker dashboard of 950+ chart-topping tracks.
 tags: [python, looker, data analysis, dashboard design]
-order: 4
+order: 5
 cover: ../../assets/projects/spotify/cover.jpg
 coverAlt: Spotify 2023 Wrapped dashboard with top songs, top artists, and track audio features
 links:
